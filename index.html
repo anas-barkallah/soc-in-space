@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050914">
+  <meta name="description" content="An interactive field guide to radiation-hardened chips and CubeSats.">
+  <title>SoC in Space — Radiation-Hardened Chips & CubeSats</title>
+  <link rel="stylesheet" href="vendor/reveal.css">
+  <link rel="stylesheet" href="vendor/black.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="loader" aria-label="Loading presentation"><div class="loader-orbit"><i></i></div><span>INITIALIZING FLIGHT SYSTEMS</span><b>FIELD NOTE / 08</b></div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <div class="reveal">
+    <div class="slides">
+      <section class="slide hero" data-background-color="#050914">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="signal-dot"></span> FLIGHT SYSTEMS / FIELD NOTE 008</div>
+          <h1 class="hero-title">SoC<br><em>in Space</em></h1>
+          <p class="hero-sub">Radiation-hardened chips<br><span>&amp; the CubeSats that carry them</span></p>
+          <div class="hero-meta"><span>ENGINEERING THE EDGE OF SURVIVAL</span><span>01 — 08</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
+          <svg class="earth" viewBox="0 0 760 430" role="img" aria-label="Illustration of Earth from orbit">
+            <defs><radialGradient id="ocean" cx="38%" cy="24%"><stop stop-color="#51d9ff"/><stop offset=".18" stop-color="#1784c4"/><stop offset=".68" stop-color="#0c315e"/><stop offset="1" stop-color="#07142b"/></radialGradient><linearGradient id="atmo" x2="0" y2="1"><stop stop-color="#42d9ff" stop-opacity=".8"/><stop offset="1" stop-color="#168cff" stop-opacity="0"/></linearGradient><clipPath id="planet"><ellipse cx="380" cy="290" rx="355" ry="224"/></clipPath><filter id="glow"><feGaussianBlur stdDeviation="12"/></filter></defs>
+            <ellipse cx="380" cy="76" rx="350" ry="10" fill="#32bfff" opacity=".4" filter="url(#glow)"/><ellipse cx="380" cy="76" rx="350" ry="7" fill="url(#atmo)"/>
+            <g clip-path="url(#planet)"><rect x="0" y="60" width="760" height="460" fill="url(#ocean)"/><path d="M80 135l38-24 48 16 34 40-12 27 29 24-8 34-35 11-26 44-38-6-13-34-43-9-15-47 16-31-10-23zM340 78l38 10 25 29-10 25-34 17-4 31-24 22-7 41-38 18-20-18 12-42-21-25 9-37-17-37 31-23zm150 91 44-17 62 12 34 29-13 38-40 10-14 39-37 8-25-30-33-9-19-33 18-23zm61 151 22-9 28 14-8 31-25 4-22-18z" fill="#44a77d" opacity=".82"/><path d="M80 180l100-32m-116 93 152-51m-85 124 188-92m31-94 114-39m-91 139 179-52m-154 136 211-85m-3-180 120 60m-120 130 160-40" stroke="#b5f6ff" stroke-opacity=".12" stroke-width="3"/><ellipse cx="380" cy="290" rx="355" ry="224" fill="none" stroke="#70e8ff" stroke-opacity=".55" stroke-width="3"/></g>
+          </svg>
+          <div class="chip-float"><div class="chip-top"><span>RAD-TOLERANT</span><b>μ</b></div><div class="chip-core">SoC</div><div class="chip-pins"></div></div>
+          <span class="art-caption">LOW EARTH ORBIT / CONCEPTUAL</span>
+        </div>
+        <div class="slide-index">01 <span>/ 08</span></div>
+      </section>
+      <section class="slide radiation" data-background-color="#060b16">
+        <div class="section-heading"><div class="eyebrow">01 / ENVIRONMENT</div><h2>The invisible<br><em>enemy.</em></h2><p>Space is not empty. Energetic particles cross the spacecraft, and shielding reshapes—not erases—the exposure.</p></div>
+        <div class="env-visual">
+          <div class="env-label label-sun"><i>☼</i> SOLAR PARTICLES</div><div class="env-label label-gcr">GALACTIC COSMIC RAYS</div>
+          <svg viewBox="0 0 800 520" class="orbit-diagram" aria-label="Diagram of radiation sources and a spacecraft in Earth orbit">
+            <defs><radialGradient id="earth2"><stop stop-color="#226bb1"/><stop offset=".55" stop-color="#11305a"/><stop offset="1" stop-color="#09162b"/></radialGradient><linearGradient id="belt" x2="1"><stop stop-color="#00d1ff" stop-opacity="0"/><stop offset=".5" stop-color="#00d1ff" stop-opacity=".3"/><stop offset="1" stop-color="#00d1ff" stop-opacity="0"/></linearGradient></defs>
+            <ellipse cx="390" cy="270" rx="305" ry="188" fill="none" stroke="#17314b" stroke-dasharray="3 9"/><ellipse cx="390" cy="270" rx="250" ry="138" fill="none" stroke="#2ba4e8" stroke-opacity=".35" stroke-dasharray="2 8"/><ellipse cx="390" cy="270" rx="229" ry="121" fill="none" stroke="url(#belt)" stroke-width="28"/><circle cx="390" cy="270" r="106" fill="url(#earth2)" stroke="#5fdfff" stroke-opacity=".65" stroke-width="2"/><path d="M341 204l38-17 25 19 37 2 21 29-15 21-31-3-12 21-37-5-20-20-36-2-14-23zm76 83 27-14 31 11 18 30-32 28-26-8-13-21z" fill="#398b72" opacity=".65"/><path d="M10 56L306 179M0 195l287 58M22 391l269-79M118 492l252-115M605 30L452 168M760 178L490 235M780 355L495 294M682 488L451 354" stroke="#ffbd73" stroke-opacity=".8" stroke-width="2" stroke-dasharray="7 11"/><path d="M654 70l-204 131M716 444 471 320M82 106l231 137" stroke="#c47bff" stroke-opacity=".7" stroke-width="2" stroke-dasharray="1 12" stroke-linecap="round"/>
+            <g transform="translate(607 243) rotate(24)"><rect x="-16" y="-13" width="32" height="26" rx="3" fill="#b7d7e8"/><rect x="-51" y="-9" width="29" height="18" fill="#1263a2" stroke="#73ddff"/><rect x="22" y="-9" width="29" height="18" fill="#1263a2" stroke="#73ddff"/><path d="M-50-3h27m-27 6h27M23-3h27M23 3h27" stroke="#8beeff" opacity=".7"/></g>
+            <text x="390" y="422" text-anchor="middle" fill="#87a9c6" font-size="13" letter-spacing="3">EARTH'S MAGNETOSPHERE</text>
+          </svg>
+          <div class="env-legend"><span><i class="particle solar"></i> Solar particle events</span><span><i class="particle trapped"></i> Trapped belts</span><span><i class="particle cosmic"></i> Galactic cosmic rays</span></div>
+        </div>
+        <div class="bottom-note"><b>CONTEXT IS EVERYTHING</b><span>Orbit · inclination · mission lifetime · shielding</span><a href="https://www.nasa.gov/reference/jsc-radiation/" target="_blank" rel="noreferrer">NASA / radiation environment ↗</a></div>
+        <div class="slide-index">02 <span>/ 08</span></div>
+      </section>
+      <section class="slide effects" data-background-color="#050914">
+        <div class="effects-top"><div><div class="eyebrow">02 / FAILURE MODES</div><h2>One particle.<br><em>Many outcomes.</em></h2></div><p>Radiation can strike in an instant or accumulate over years. The distinction changes the mitigation.</p></div>
+        <div class="effect-grid">
+          <article class="effect-card transient"><div class="effect-graphic bit-graphic"><span>0</span><i>→</i><b>1</b><div class="spark"></div></div><div class="effect-code">SEE / UPSET</div><h3>Bit flip</h3><p>A particle deposits charge; stored state can change. Often recoverable through error correction or rewrite.</p></article>
+          <article class="effect-card destructive"><div class="effect-graphic latch-graphic"><div class="gate"></div><i class="pulse"></i><b>!</b></div><div class="effect-code">SEE / LATCH-UP</div><h3>Current surge</h3><p>A parasitic path can turn on and draw damaging current. Detection and power cycling may be needed.</p></article>
+          <article class="effect-card cumulative"><div class="effect-graphic dose-graphic"><div class="dose-line"></div><span>DOSE</span><small>TIME →</small></div><div class="effect-code">TID / CUMULATIVE</div><h3>Parametric drift</h3><p>Ionization builds charge in materials, shifting device characteristics and consuming lifetime margin.</p></article>
+          <article class="effect-card cumulative"><div class="effect-graphic lattice-graphic"><div class="lattice"></div><i>✦</i><span>Si</span></div><div class="effect-code">DD / CUMULATIVE</div><h3>Lattice damage</h3><p>Displaced atoms create defects in the crystal, degrading functions such as optoelectronic response.</p></article>
+        </div>
+        <div class="definition-strip"><b>SEE</b> Single-event effect <span></span><b>TID</b> Total ionizing dose <span></span><b>DD / TNID</b> Displacement damage / total non-ionizing dose <a href="https://ecss.nl/standard/ecss-q-st-60-15c-rev-1-radiation-hardness-assurance-20-march-2025/" target="_blank" rel="noreferrer">ECSS-Q-ST-60-15C Rev.1 ↗</a></div>
+        <div class="slide-index">03 <span>/ 08</span></div>
+      </section>
+      <section class="slide tiers" data-background-color="#07101d">
+        <div class="tiers-head"><div class="eyebrow">03 / COMPONENT CHOICES</div><h2>Ordinary chips<br><em>aren't enough.</em></h2><p>Three approaches. Select against the mission environment and system risk, not a label alone.</p></div>
+        <div class="tier-track" role="tablist" aria-label="Component approaches">
+          <button class="tier-card selected" data-tier="cots" role="tab" aria-selected="true"><span class="tier-no">01 / ADAPT</span><h3>Commercial<br>off-the-shelf</h3><div class="tier-chip cots-chip">COTS</div><p>Fast, capable silicon. Use after characterization and add system-level mitigation.</p><i class="tier-line"></i></button>
+          <button class="tier-card" data-tier="tolerant" role="tab" aria-selected="false"><span class="tier-no">02 / SELECT</span><h3>Radiation<br>tolerant</h3><div class="tier-chip rt-chip">RT</div><p>Designed or screened for a defined radiation environment and use case.</p><i class="tier-line"></i></button>
+          <button class="tier-card" data-tier="hardened" role="tab" aria-selected="false"><span class="tier-no">03 / DESIGN</span><h3>Radiation<br>hardened</h3><div class="tier-chip rh-chip">RH</div><p>Process and circuit techniques target improved resistance to specified effects.</p><i class="tier-line"></i></button>
+          <div class="tier-readout" aria-live="polite"><div class="readout-label">MISSION LENS <span>↗</span></div><p id="tier-detail">COTS can suit missions with acceptable risk, short exposure, and effective system safeguards. Radiation response still needs evidence.</p><div class="readout-tags"><span>CHARACTERIZE</span><span>MITIGATE</span><span>VERIFY</span></div></div>
+        </div>
+        <div class="caveat">Radiation-hardness assurance is mission-specific. Even hardened parts have effect-specific limits and need qualification evidence.</div>
+        <a class="source-link" href="https://ntrs.nasa.gov/citations/20210024100" target="_blank" rel="noreferrer">NASA NESC / mitigating single-event effects ↗</a>
+        <div class="slide-index">04 <span>/ 08</span></div>
+      </section>
+      <section class="slide architecture" data-background-color="#050914">
+        <div class="arch-copy"><div class="eyebrow">04 / INSIDE THE SYSTEM</div><h2>Resilience is<br><em>an architecture.</em></h2><p>Radiation-aware design pairs capable silicon with detection, recovery and operational safeguards.</p><div class="arch-callout"><span>SELECT A NODE</span><b id="arch-title">Compute core</b><p id="arch-copy">The processor runs flight software. Watchdogs and independent reset paths can help recover from hangs.</p></div><div class="arch-foot">EXAMPLE SYSTEM VIEW · IMPLEMENTATIONS VARY</div></div>
+        <div class="architecture-map">
+          <div class="arch-lines"><svg viewBox="0 0 720 560"><path d="M360 277L174 146M360 277L550 146M360 277L158 349M360 277L554 353M360 277L360 480"/><path d="M174 146L550 146M158 349L554 353" class="line-dashed"/><circle cx="360" cy="277" r="132" class="ring"/></svg></div>
+          <button class="arch-node core active" data-name="Compute core" data-copy="The processor runs flight software. Watchdogs and independent reset paths can help recover from hangs."><i>CPU</i><b>PROCESSOR</b></button>
+          <button class="arch-node memory" data-name="Memory & ECC" data-copy="Memory may use error detection and correction (EDAC/ECC), scrubbing, and safe-state handling for corrupted data."><i>01</i><b>MEMORY + ECC</b></button>
+          <button class="arch-node interfaces" data-name="Interfaces" data-copy="I/O connects sensors, radios and power systems. Interfaces need fault containment and validated recovery behavior."><i>↔</i><b>INTERFACES</b></button>
+          <button class="arch-node redundancy" data-name="Redundancy" data-copy="Redundant channels or voting can tolerate selected faults, but add complexity and do not remove common-mode risks."><i>2×</i><b>REDUNDANCY</b></button>
+          <button class="arch-node monitor" data-name="Fault protection" data-copy="Current monitors, watchdog timers and latch-up protection detect faults and support recovery or isolation."><i>✓</i><b>FAULT PROTECTION</b></button>
+          <div class="chip-package"><div class="chip-outline"><div class="die"><small>RADIATION-AWARE<br>SYSTEM-ON-CHIP</small><b>SoC</b><span>FAULT-AWARE COMPUTE</span></div></div></div>
+          <div class="map-coordinate">FIG 04.2 / REDUNDANCY &amp; RECOVERY</div>
+        </div>
+        <div class="slide-index">05 <span>/ 08</span></div>
+      </section>
+      <section class="slide cubesat" data-background-color="#070c18">
+        <div class="sat-copy"><div class="eyebrow">05 / SMALL SATELLITES</div><h2>Big missions.<br><em>Tiny budgets.</em></h2><p>A CubeSat turns tight envelopes into design constraints: every watt, gram and cubic centimeter is spoken for.</p><div class="sat-metrics"><div><b>10 cm</b><span>1U REFERENCE UNIT</span></div><div><b>Power</b><span>MISSION-DEPENDENT</span></div><div><b>Compute</b><span>MISSION-DEPENDENT</span></div></div><div class="sat-hint">DRAG TO ORBIT THE SPACECRAFT <span>↗</span></div><a class="source-link" href="https://www.nasa.gov/smallsat-institute/what-are-smallsats-and-cubesats/" target="_blank" rel="noreferrer">NASA / CubeSat form factor ↗</a></div>
+        <div class="sat-stage"><div id="sat-canvas" aria-label="Interactive 3D CubeSat model"></div><div class="sat-reticle reticle-a">PAYLOAD BAY</div><div class="sat-reticle reticle-b">SOLAR ARRAY</div><div class="sat-dimensions">01 U <span>100 × 100 × 113.5 mm*</span></div><div class="sat-caption">*NOMINAL EXTERNAL STRUCTURE DIMENSIONS / NASA SMALLSAT SOA</div></div>
+        <div class="slide-index">06 <span>/ 08</span></div>
+      </section>
+      <section class="slide tradeoff" data-background-color="#050914">
+        <div class="trade-head"><div class="eyebrow">06 / ENGINEERING THE MARGIN</div><h2>The <em>trade-off.</em></h2><p>Move the control to explore a conceptual balance. Bar indices are illustrative (0–100), not measured specifications.</p></div>
+        <div class="trade-layout"><div class="slider-panel"><label for="trade-slider">RADIATION MARGIN <span id="slider-value">50%</span></label><input id="trade-slider" type="range" min="0" max="100" value="50"><div class="range-caps"><span>LEAN / COTS-HEAVY</span><span>HIGHER RADIATION ASSURANCE</span></div><div class="trade-bars"><div><span>Radiation margin</span><i><b id="bar-rad"></b></i><strong id="num-rad">50</strong></div><div><span>Power demand</span><i><b id="bar-power"></b></i><strong id="num-power">50</strong></div><div><span>Cost pressure</span><i><b id="bar-cost"></b></i><strong id="num-cost">50</strong></div><div><span>Compute headroom</span><i><b id="bar-compute"></b></i><strong id="num-compute">50</strong></div></div></div>
+          <div class="trade-scales"><div class="scale-orbit"><div class="scale-glow"></div><div class="scale-ring ring1"></div><div class="scale-ring ring2"></div><div class="scale-ring ring3"></div><div class="scale-spoke s1"></div><div class="scale-spoke s2"></div><div class="scale-spoke s3"></div><div class="scale-spoke s4"></div><div class="scale-poly" id="radar-shape"></div><div class="scale-center">MISSION<br><b>FIT</b></div><span class="axis-label top">RELIABILITY</span><span class="axis-label right">MASS</span><span class="axis-label bottom">PERFORMANCE</span><span class="axis-label left">POWER</span></div></div></div>
+        <div class="trade-note">Real trade curves depend on the selected parts, mission profile, packaging, test evidence and mitigation strategy.</div>
+        <div class="slide-index">07 <span>/ 08</span></div>
+      </section>
+      <section class="slide future" data-background-color="#060c18">
+        <div class="future-main"><div class="eyebrow">07 / NEXT FRONTIER</div><h2>Compute<br><em>closer to the stars.</em></h2><p>More capable onboard processing can help missions turn raw observations into timely decisions. The frontier is making that capability dependable in a harsh environment.</p><div class="future-pillars"><div><b>01</b><strong>EDGE AI</strong><span>Classify data in orbit</span></div><div><b>02</b><strong>FAULT-AWARE</strong><span>Recover by design</span></div><div><b>03</b><strong>NEW SILICON</strong><span>Prove the mission fit</span></div></div></div>
+        <div class="future-art"><div class="future-globe"></div><div class="future-orbit o1"></div><div class="future-orbit o2"></div><div class="future-sat">✦</div><div class="future-ray ray1"></div><div class="future-ray ray2"></div><div class="future-label">ONBOARD<br>INFERENCE</div><div class="future-chip"><span>NEURAL<br>PROCESSING</span><b>AI</b></div><div class="future-coordinates">MISSION DATA<br>↓<br>DECISION<br>↓<br>DOWNLINK</div></div>
+        <details class="references"><summary>REFERENCES &amp; FURTHER READING <span>+</span></summary><div class="reference-list"><a href="https://lws-set.gsfc.nasa.gov/space_radiation.html" target="_blank" rel="noreferrer">NASA / Space radiation and effects on electronics</a><a href="https://www.nasa.gov/reference/jsc-radiation/" target="_blank" rel="noreferrer">NASA / Radiation: avionics hardness assurance</a><a href="https://ecss.nl/standard/ecss-q-st-60-15c-rev-1-radiation-hardness-assurance-20-march-2025/" target="_blank" rel="noreferrer">ECSS-Q-ST-60-15C Rev.1 / Radiation hardness assurance</a><a href="https://ntrs.nasa.gov/citations/20210024100" target="_blank" rel="noreferrer">NASA NESC TB 19-01-1 / Single-event effects</a><a href="https://www.nasa.gov/smallsat-institute/what-are-smallsats-and-cubesats/" target="_blank" rel="noreferrer">NASA SmallSat Institute / What are CubeSats?</a><a href="https://www.nasa.gov/smallsat-institute/sst-soa/structures-materials-and-mechanisms/" target="_blank" rel="noreferrer">NASA SmallSat SOA / Structures &amp; mechanisms</a></div></details>
+        <div class="closing-mark">SPACE COMPUTING<br><b>IS SYSTEMS ENGINEERING.</b></div>
+        <div class="slide-index">08 <span>/ 08</span></div>
+      </section>
+    </div>
+  </div>
+  <div class="hud-top"><span class="brand-mark"><i></i> ORBITAL / SYSTEMS</span><div class="hud-actions"><span class="key-hint">← → &nbsp; NAVIGATE</span><button id="fullscreen" aria-label="Toggle fullscreen" title="Toggle fullscreen">⛶</button></div></div>
+  <div class="hud-bottom"><div class="progress-track"><div class="progress-fill"></div></div><div class="counter"><b>01</b><span> / 08</span></div></div>
+  <div class="nav-arrows"><button class="nav-prev" aria-label="Previous slide">←</button><button class="nav-next" aria-label="Next slide">→</button></div>
+  <script src="vendor/reveal.js"></script><script src="vendor/gsap.min.js"></script><script src="vendor/three.min.js"></script><script src="app.js"></script>
+</body>
+</html>
