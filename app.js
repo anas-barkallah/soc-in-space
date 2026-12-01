@@ -42,11 +42,15 @@
     } catch (e) { console.warn('Fullscreen is unavailable in this browser context.', e); }
   });
   function animateSlide(slide) {
-    if (!slide || !window.gsap || reduceMotion) return;
+    if (!slide || !window.gsap) return;
     const selectors = ['.hero-copy > *', '.section-heading > *', '.effects-top > *', '.effect-card', '.tiers-head > *', '.tier-card', '.arch-copy > *', '.sat-copy > *', '.trade-head > *', '.future-main > *'];
     for (const selector of selectors) {
       const targets = slide.querySelectorAll(selector);
-      if (targets.length) gsap.fromTo(targets, { y: 15, opacity: 0 }, { y: 0, opacity: 1, duration: .72, stagger: .07, ease: 'power2.out', clearProps: 'transform' });
+      if (!targets.length) continue;
+      const from = reduceMotion ? { opacity: 0 } : { y: 15, opacity: 0 };
+      const to = { opacity: 1, duration: reduceMotion ? .3 : .72, stagger: reduceMotion ? .03 : .07, ease: 'power2.out', clearProps: 'transform' };
+      if (!reduceMotion) to.y = 0;
+      gsap.fromTo(targets, from, to);
     }
   }
   if (window.gsap && !reduceMotion) {
