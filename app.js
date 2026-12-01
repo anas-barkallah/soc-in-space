@@ -1,6 +1,12 @@
 (() => {
   const loader = document.querySelector('.loader');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motionToggle = document.querySelector('#motion-toggle');
+  let motionEnabled = !reduceMotion;
+  if (reduceMotion) {
+    motionToggle.hidden = false;
+    updateMotionToggle();
+  }
   const reveal = new Reveal({
     hash: true,
     controls: false,
@@ -35,6 +41,17 @@
   }
   document.querySelector('.nav-prev').addEventListener('click', () => reveal.prev());
   document.querySelector('.nav-next').addEventListener('click', () => reveal.next());
+  motionToggle.addEventListener('click', () => {
+    motionEnabled = !motionEnabled;
+    updateMotionToggle();
+    if (motionEnabled) {
+      startAmbientAnimations();
+      animateSlide(reveal.getCurrentSlide());
+    } else if (window.gsap) {
+      gsap.killTweensOf('.signal-dot, .progress-fill, .future-sat');
+      gsap.killTweensOf(document.querySelectorAll('.hero-copy > *, .section-heading > *, .effects-top > *, .effect-card, .tiers-head > *, .tier-card, .arch-copy > *, .sat-copy > *, .trade-head > *, .future-main > *'));
+    }
+  });
   document.querySelector('#fullscreen').addEventListener('click', async () => {
     try {
       if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
@@ -42,22 +59,28 @@
     } catch (e) { console.warn('Fullscreen is unavailable in this browser context.', e); }
   });
   function animateSlide(slide) {
-    if (!slide || !window.gsap) return;
+    if (!slide || !window.gsap || !motionEnabled) return;
     const selectors = ['.hero-copy > *', '.section-heading > *', '.effects-top > *', '.effect-card', '.tiers-head > *', '.tier-card', '.arch-copy > *', '.sat-copy > *', '.trade-head > *', '.future-main > *'];
     for (const selector of selectors) {
       const targets = slide.querySelectorAll(selector);
       if (!targets.length) continue;
-      const from = reduceMotion ? { opacity: 0 } : { y: 15, opacity: 0 };
-      const to = { opacity: 1, duration: reduceMotion ? .3 : .72, stagger: reduceMotion ? .03 : .07, ease: 'power2.out', clearProps: 'transform' };
-      if (!reduceMotion) to.y = 0;
-      gsap.fromTo(targets, from, to);
+      gsap.fromTo(targets, { y: 15, opacity: 0 }, { y: 0, opacity: 1, duration: .72, stagger: .07, ease: 'power2.out', clearProps: 'transform' });
     }
   }
-  if (window.gsap && !reduceMotion) {
+  function updateMotionToggle() {
+    document.documentElement.classList.toggle('motion-enabled', motionEnabled);
+    motionToggle.textContent = motionEnabled ? 'MOTION ON' : 'MOTION OFF';
+    motionToggle.setAttribute('aria-label', motionEnabled ? 'Disable animations' : 'Enable animations');
+    motionToggle.setAttribute('aria-pressed', String(motionEnabled));
+  }
+  function startAmbientAnimations() {
+    if (!window.gsap || !motionEnabled) return;
+    gsap.killTweensOf('.signal-dot, .progress-fill, .future-sat');
     gsap.to('.signal-dot', { opacity: .35, repeat: -1, yoyo: true, duration: 1.2, ease: 'sine.inOut' });
     gsap.to('.progress-fill', { boxShadow: '0 0 15px #49baff', repeat: -1, yoyo: true, duration: 2, ease: 'sine.inOut' });
     gsap.to('.future-sat', { x: 5, y: -6, repeat: -1, yoyo: true, duration: 3.5, ease: 'sine.inOut' });
   }
+  startAmbientAnimations();
 
   // Component approach comparison.
   const tierDetails = {
@@ -162,7 +185,7 @@
       canvasHost.addEventListener('pointermove', e => { if (!dragging) return; const dx = e.clientX - previous.x, dy = e.clientY - previous.y; if (Math.abs(dx) + Math.abs(dy) > 1) moved = true; satellite.rotation.y += dx * .009; satellite.rotation.x += dy * .007; previous = { x: e.clientX, y: e.clientY }; });
       canvasHost.addEventListener('pointerup', () => { dragging = false; });
       canvasHost.addEventListener('pointercancel', () => { dragging = false; });
-      const tick = () => { if (!dragging && !reduceMotion) satellite.rotation.y += .0017; renderer.render(scene, camera); requestAnimationFrame(tick); };
+      const tick = () => { if (!dragging && motionEnabled) satellite.rotation.y += .0017; renderer.render(scene, camera); requestAnimationFrame(tick); };
       tick();
     } catch (error) { console.error('3D CubeSat initialization failed.', error); canvasHost.innerHTML = '<div class="three-fallback">3D model unavailable in this browser.</div>'; }
   }
